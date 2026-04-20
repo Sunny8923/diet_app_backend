@@ -23,4 +23,26 @@ model Disease {
   name  String  @unique
 
   users User[]
+  rules Rule[]   
+}
+
+model Food {
+  id       Int    @id @default(autoincrement())
+  name     String @unique
+  category String?
+
+  rules    Rule[]
+}
+
+model Rule {
+  id         Int     @id @default(autoincrement())
+
+  diseaseId  Int
+  foodId     Int
+  type       String  // "avoid" | "recommended"
+
+  disease    Disease @relation(fields: [diseaseId], references: [id])
+  food       Food    @relation(fields: [foodId], references: [id])
+
+    @@unique([diseaseId, foodId])
 }
